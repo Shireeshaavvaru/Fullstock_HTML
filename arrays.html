@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Array Methods</title>
+</head>
+<body>
+  <h3>2. Students scored above 75</h3>
+  <p id="filtered"></p>
+
+  <h3>3. Students names</h3>
+  <p id="mapped"></p>
+
+  <h3>4. Total Marks</h3>
+  <p id="total"></p>
+
+  <h3>5. Average Marks</h3>
+  <p id="average"></p>
+
+  <script>
+    const students = [
+      { id: 1, name: "aki", marks: 74 },
+      { id: 2, name: "siri", marks: 95 },
+      { id: 3, name: "karthik", marks: 91 },
+      { id: 4, name: "jaga", marks: 72 }
+    ];
+
+    // Students who scored above 75
+    const studentsAbove75 = students.filter(student => student.marks > 75);
+    document.getElementById("filtered").textContent = studentsAbove75
+      .map(student => `${student.name} (${student.marks})`)
+      .join(", ");
+
+    // Student names
+    const studentNames = students.map(student => student.name);
+    document.getElementById("mapped").textContent = studentNames.join(", ");
+
+    // Total marks
+    const totalMarks = students.reduce(
+      (total, student) => total + student.marks,
+      0
+    );
+    document.getElementById("total").textContent = totalMarks;
+
+    // Average marks
+    const averageMarks = students.length
+      ? totalMarks / students.length
+      : 0;
+    document.getElementById("average").textContent = averageMarks.toFixed(2);
+  </script>
+</body>
+</html>
